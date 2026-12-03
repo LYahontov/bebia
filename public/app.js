@@ -172,6 +172,8 @@
     });
   }
 
+  function receiptHref(r) { return /^https:\/\//.test(r) ? r : '/api/receipt?id=' + encodeURIComponent(r); }
+
   function updatePreview() {
     var el = $('signpreview');
     var n = $('dname').value.trim();
@@ -203,7 +205,7 @@
       var i = byId[c.id] || { bought: 0, spent: 0, receipts: [] };
       var w = Math.min(100, (i.bought / PACKS) * 100);
       var rcs = i.receipts || [];
-      var rc = rcs.length ? ' · <a href="/api/receipt?id=' + encodeURIComponent(rcs[0]) + '" target="_blank" rel="noopener">' + t('receipt') + (rcs.length > 1 ? ' (' + rcs.length + ')' : '') + '</a>' : '';
+      var rc = rcs.length ? ' · <a href="' + esc(receiptHref(rcs[0])) + '" target="_blank" rel="noopener">' + t('receipt') + (rcs.length > 1 ? ' (' + rcs.length + ')' : '') + '</a>' : '';
       return '<div class="card"><div class="card-head"><h3>' + t(c.id) + '</h3></div>' +
         '<p class="num">' + i.bought + ' <span>' + t('bought') + '</span></p>' +
         '<div class="mini" style="background:' + c.color + '33"><div style="width:' + w + '%;background:' + c.color + '"></div></div>' +
@@ -216,9 +218,9 @@
     var rec = p.recent || [];
     $('recent').hidden = !rec.length;
     $('recentList').innerHTML = rec.map(function (e) {
-      var d = new Date(e.ts).toLocaleDateString(state.lang === 'ka' ? 'ka-GE' : 'ru-RU', { day: 'numeric', month: 'short' });
+      var d = e.date ? String(e.date).slice(0, 5) : new Date(e.ts).toLocaleDateString(state.lang === 'ka' ? 'ka-GE' : 'ru-RU', { day: 'numeric', month: 'short' });
       return '<li><span class="muted">' + esc(d) + '</span><span>' + esc(t(e.category) || e.category) + (e.qty ? ' · ' + e.qty + ' шт' : '') + (e.note ? ' · ' + esc(e.note) : '') + '</span><b>' + fmt(e.amount) + ' ₾</b>' +
-        (e.receipt ? '<a href="/api/receipt?id=' + encodeURIComponent(e.id) + '" target="_blank" rel="noopener">' + t('receipt') + '</a>' : '<span></span>') + '</li>';
+        (e.receiptUrl || e.receipt ? '<a href="' + esc(e.receiptUrl || receiptHref(e.id)) + '" target="_blank" rel="noopener">' + t('receipt') + '</a>' : '<span></span>') + '</li>';
     }).join('');
     $('wise').textContent = p.wise || t('soon');
     $('bank').textContent = p.bank || '';

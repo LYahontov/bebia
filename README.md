@@ -12,8 +12,8 @@
 | `api/return` | Возвращает донора на сайт после оплаты |
 | `api/order` | Статус заказа (по нему выбирается шуточное «спасибо») |
 | `api/stats` | Сумма, число доноров, бегущая строка, закупки |
-| `api/telegram` | Telegram-бот для расходов: «плед 10 шт 450», фото чека с подписью, «собрано 20», «вручено 12», /itog, /undo |
-| `api/receipt` | Фото чека из Telegram для сайта (токен бота наружу не попадает) |
+| `apps-script/Code.gs` | Telegram-бот расходов на Google Apps Script (как @na_bare_bot): пишет в таблицу «Bebia — расходы» |
+| `lib/sheet.js` | Сайт читает эту таблицу (доступ по ссылке, CSV) |
 | `data/purchases.json` | Реквизиты Wise/банка для блока «Из-за границы» |
 
 ## Переменные окружения (Vercel → Settings → Environment Variables)
@@ -24,9 +24,7 @@
 | `FLITT_SECRET_KEY` | Платёжный ключ из кабинета Flitt |
 | `SITE_URL` | Основной адрес, например `https://bebia.ge` (после подключения домена) |
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Появляются сами после подключения Upstash Redis в Vercel → Storage |
-| `TELEGRAM_BOT_TOKEN` | Токен бота от @BotFather |
-| `TELEGRAM_ALLOWED` | Кто может вносить расходы: `123456:Павел,789012:Светлана`. Незнакомцу бот отвечает его ID |
-| `OPENAI_API_KEY` | Необязательно: голосовые и запись своими словами (как в боте Ливий). Можно взять тот же ключ |
+| `EXPENSES_SHEET_ID` | Необязательно: ID таблицы расходов, по умолчанию «Bebia — расходы» |
 | `GOAL_GEL`, `PACK_PRICE_GEL`, `PACKS_GOAL` | Необязательно: 5000 / 100 / 50 по умолчанию |
 
 ## Деплой
@@ -37,12 +35,16 @@
 4. Тестовые карты Flitt: https://docs.flitt.com/api/testing/
 5. Домен: Settings → Domains → Add → прописать у регистратора записи, которые покажет Vercel. Затем поменять `SITE_URL`.
 
-## Telegram-бот
+## Telegram-бот расходов
+
+Устроен как @na_bare_bot: Google Apps Script раз в минуту забирает сообщения и пишет строки в таблицу.
 
 1. @BotFather → /newbot → токен.
-2. Vercel → Settings → Environment Variables: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ALLOWED`. Redeploy.
-3. Открыть `https://<сайт>/api/telegram?setup=1` — бот подключится к сайту.
-4. Написать боту /start.
+2. Таблица «Bebia — расходы» → Расширения → Apps Script → вставить `apps-script/Code.gs`.
+3. Project Settings → Script Properties → `BOT_TOKEN` = токен.
+4. Выбрать `setup` → Run, разрешить доступ.
+5. Таблица → Настройки доступа → «Все, у кого есть ссылка: читатель» (сайт читает её без ключей).
+6. В боте: /pavel или /svetlana, затем `450 плед 10 шт`.
 
 ## Локально
 
