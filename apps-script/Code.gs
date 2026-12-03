@@ -11,7 +11,13 @@
  *   /itog                                        — итоги
  *   /otmena                                      — удалить свою последнюю запись
  *
- * Токен бота НЕ пишется в код: Project Settings → Script Properties → BOT_TOKEN.
+ * Защита:
+ *   - токен только в Script Properties → BOT_TOKEN, не в коде;
+ *   - писать могут только Telegram ID из Script Properties → ALLOWED_IDS («123,456»);
+ *     чужим бот отвечает их ID и больше ничего не делает;
+ *   - только личные чаты, группы игнорируются;
+ *   - одна запись не больше MAX_AMOUNT ₾;
+ *   - /otmena не стирает строку, а помечает «отменено» — история видна в отчёте.
  */
 
 // ===== НАСТРОЙКИ =====
@@ -23,6 +29,8 @@ const SUMMARY_SHEET = 'Сводка';
 const FIRST_DATA_ROW = 4;
 const PACKS_GOAL = 50;
 const RECEIPTS_FOLDER = 'Bebia — чеки';
+const MAX_AMOUNT = 5000;
+const COLS = 8; // A:H, H = Статус
 // =====================
 
 const CATEGORIES = [
@@ -60,6 +68,12 @@ function poll() {
 function handleMessage_(msg) {
   const chatId = msg.chat.id;
   const userId = String(msg.from.id);
+  if (msg.chat.type !== 'private') return; // группы и каналы игнорируем
+  const allowed = String(props.getProperty('ALLOWED_IDS') || '').split(/[\s,]+/).filter(String);
+  if (allowed.indexOf(userId) < 0) {
+    console.warn('Чужой пользователь: ' + userId + ' ' + (msg.from.username || ''));
+    return send_(chatId, 'Это закрытый бот проекта Bebia. Ваш Telegram ID: ' + userId);
+  }
   const text = String(msg.text || msg.caption || '').trim();
   const photo = msg.photo && msg.photo.length ? msg.photo[msg.photo.length - 1].file_id : null;
   const cmd = text.split(/[\s@]/)[0].toLowerCase();
@@ -97,6 +111,7 @@ function handleMessage_(msg) {
 
   const p = parseExpense_(text);
   if (!p) return send_(chatId, 'Не понял. Напишите сумму и описание, например: 450 плед 10 шт');
+  if (p.amount > MAX_AMOUNT) return send_(chatId, 'Сумма больше ' + MAX_AMOUNT + ' ₾ за раз. Разбейте на несколько записей или поправьте таблицу вручную.');
 
   let receipt = '';
   if (photo) receipt = saveReceipt_(photo, p);
@@ -106,7 +121,7 @@ function handleMessage_(msg) {
   lock.waitLock(20000);
   try {
     const row = nextRow_(sheet);
-    sheet.getRange(row, 1, 1, 7).setValues([[new Date(), who, p.category, p.amount, p.qty || '', p.desc, receipt]]);
+    sheet.getRange(row, 1, 1, COLS).setValues([[new Date(), who, p.category, p.amount, p.qty || '', p.desc, receipt, '']]);
     sheet.getRange(row, 1).setNumberFormat('dd.MM.yyyy');
     SpreadsheetApp.flush();
   } finally {
@@ -151,7 +166,7 @@ function nextRow_(sheet) {
 function rows_() {
   const sheet = dataSheet_();
   const n = nextRow_(sheet) - FIRST_DATA_ROW;
-  return n > 0 ? sheet.getRange(FIRST_DATA_ROW, 1, n, 7).getValues().filter(function (r) { return r[3] !== ''; }) : [];
+  return n > 0 ? sheet.getRange(FIRST_DATA_ROW, 1, n, COLS).getValues().filter(function (r) { return r[3] !== '' && r[7] !== 'отменено'; }) : [];
 }
 
 function setCounter_(key, n) {
@@ -187,10 +202,11 @@ function undoLast_(who) {
   lock.waitLock(20000);
   try {
     for (let r = nextRow_(sheet) - 1; r >= FIRST_DATA_ROW; r--) {
-      const v = sheet.getRange(r, 1, 1, 7).getValues()[0];
-      if (v[1] === who) {
-        sheet.getRange(r, 1, 1, 7).deleteCells(SpreadsheetApp.Dimension.ROWS);
-        return '🗑 Удалено: ' + v[2] + ', ' + fmt_(v[3]) + ' ₾' + (v[5] ? ' — ' + v[5] : '');
+      const v = sheet.getRange(r, 1, 1, COLS).getValues()[0];
+      if (v[1] === who && v[7] !== 'отменено') {
+        sheet.getRange(r, 8).setValue('отменено');
+        sheet.getRange(r, 1, 1, COLS).setFontLine('line-through').setFontColor('#999999');
+        return '🗑 Отменено: ' + v[2] + ', ' + fmt_(v[3]) + ' ₾' + (v[5] ? ' — ' + v[5] : '');
       }
     }
   } finally {
