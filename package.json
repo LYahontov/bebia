@@ -1,0 +1,11 @@
+{
+  "name": "bebia",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Bebia — сбор на 50 подарочных пакетов для бабушек Тбилиси",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/"
+  }
+}

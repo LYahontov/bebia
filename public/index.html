@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bebia · ბებია — 50 подарочных пакетов для бабушек Тбилиси</title>
+<meta name="description" content="Собираем 50 подарочных пакетов для бабушек Тбилиси к Новому году. Каждый лари — в открытом отчёте.">
+<meta property="og:title" content="Bebia · ბებია">
+<meta property="og:description" content="50 подарочных пакетов для бабушек Тбилиси">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314212D'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23F3F6F9' font-family='serif'%3E%E1%83%91%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@400;500&family=Noto+Sans+Georgian:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="testbar" class="testbar" hidden data-i18n="testMode"></div>
+
+<header class="wrap top">
+  <div class="lang" role="group" aria-label="Язык / ენა">
+    <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+    <button type="button" data-lang="ka" aria-pressed="false">ქარ</button>
+  </div>
+</header>
+
+<main>
+<section class="wrap hero">
+  <h1 class="wordmark">ბებია</h1>
+  <p class="latin">BEBIA</p>
+  <p class="title" data-i18n="title"></p>
+  <p class="tagline" data-i18n="tagline"></p>
+
+  <form id="donate" class="donate" novalidate>
+    <label for="amount" class="sr-only" data-i18n="label"></label>
+    <div class="amount">
+      <span aria-hidden="true" class="gel">₾</span>
+      <input id="amount" name="amount" type="text" inputmode="numeric" autocomplete="off" data-i18n-placeholder="placeholder">
+      <button type="submit" id="give" data-i18n="button"></button>
+    </div>
+    <details class="sign">
+      <summary data-i18n="signToggle"></summary>
+      <div class="sign-body">
+        <label for="dname" class="sr-only" data-i18n="nameLabel"></label>
+        <input id="dname" name="name" type="text" maxlength="30" autocomplete="nickname" data-i18n-placeholder="nameLabel">
+        <div class="emojis" role="group" data-i18n-aria="emojiLabel"></div>
+      </div>
+    </details>
+    <p id="formerr" class="err" role="alert" hidden></p>
+    <p id="reply" class="reply" role="status" hidden></p>
+  </form>
+
+  <div class="progress">
+    <div class="progress-head">
+      <span class="raised"><b id="raised">0</b> <span data-i18n="of"></span></span>
+      <span class="live"><span class="dot" aria-hidden="true"></span><span data-i18n="live"></span></span>
+    </div>
+    <div class="bar" role="progressbar" aria-valuemin="0" id="bar"><div class="fill" id="fill"></div></div>
+    <p class="stats" id="stats"></p>
+  </div>
+
+  <svg class="skyline" role="img" data-i18n-aria="skyline" viewBox="0 0 960 150" preserveAspectRatio="xMidYMax meet" fill="none" stroke="#A9B8C7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 120 C 120 112, 200 70, 300 62 C 360 58, 400 74, 440 90"/>
+    <path d="M210 78 v-22 h10 v6 h8 v-6 h10 v6 h8 v-6 h10 v28"/>
+    <path d="M270 64 v-16 h8 v5 h6 v-5 h8 v16"/>
+    <path d="M470 140 v-70 l20 -14 l20 14 v70"/>
+    <path d="M480 98 h20 M480 112 h20 M490 98 v14"/>
+    <path d="M530 140 v-52 h70 v52"/>
+    <path d="M524 88 h82 M536 102 h58 v14 h-58 z M546 102 v14 M556 102 v14 M566 102 v14 M576 102 v14 M586 102 v14"/>
+    <path d="M560 88 v-10 l5 -6 l5 6 v10"/>
+    <path d="M600 140 v-64 h56 v64"/>
+    <path d="M594 76 h68 M606 92 h44 v18 h-44 z M617 92 v18 M628 92 v18 M639 92 v18"/>
+    <path d="M656 140 v-44 h64 v44"/>
+    <path d="M650 96 h76 M664 110 h48 v12 h-48 z M676 110 v12 M688 110 v12 M700 110 v12"/>
+    <path d="M730 140 v-40 l14 -24 l14 24 v40"/>
+    <path d="M744 76 v-10"/>
+    <path d="M370 140 h590"/>
+  </svg>
+</section>
+
+<div class="ticker-wrap" data-i18n-aria="recent">
+  <div class="ticker" id="ticker"></div>
+</div>
+
+<section class="wrap author">
+  <p class="eyebrow" data-i18n="authorTitle"></p>
+  <p class="author-text" data-i18n="author"></p>
+  <p class="sign-off" data-i18n="sign"></p>
+</section>
+
+<section class="wrap" id="purchases">
+  <div class="sec-head">
+    <h2 data-i18n="purchases"></h2>
+    <span class="muted" id="updated"></span>
+  </div>
+  <div class="cards" id="cards"></div>
+  <div class="tiles">
+    <div class="tile"><span data-i18n="packed"></span><b id="packed">0 / 50</b></div>
+    <div class="tile"><span data-i18n="delivered"></span><b id="delivered">0 / 50</b></div>
+    <div class="tile"><span data-i18n="balance"></span><b id="balance">0 ₾</b></div>
+  </div>
+</section>
+
+<section class="wrap other">
+  <h2 data-i18n="otherWays"></h2>
+  <div class="ways">
+    <div class="way">
+      <h3 data-i18n="qrTitle"></h3>
+      <div id="qr" class="qr" aria-hidden="true"></div>
+      <p class="muted" data-i18n="qrText"></p>
+    </div>
+    <div class="way">
+      <h3 data-i18n="abroadTitle"></h3>
+      <p class="muted" data-i18n="abroadText"></p>
+      <p class="req" id="wise"></p>
+      <p class="req" id="bank"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <span><span class="foot-mark">ბებია</span> · <span data-i18n="city"></span></span>
+  <span data-i18n="contacts"></span>
+</footer>
+
+<script src="/qrcode.js" defer></script>
+<script src="/app.js" defer></script>
+</body>
+</html>
