@@ -1,14 +1,11 @@
 import { get, lrange, persistent } from '../lib/store.js';
 import { json } from '../lib/http.js';
 import { GOAL_GEL, PACK_PRICE_GEL, PACKS_GOAL, FLITT } from '../lib/config.js';
-import purchasesData from '../data/purchases.json' with { type: 'json' };
-
-// Закупки и выдача ведутся вручную в data/purchases.json (по чекам).
-function purchases() {
-  return purchasesData;
-}
+import { summary } from '../lib/expenses.js';
+import config from '../data/purchases.json' with { type: 'json' };
 
 // GET /api/stats — всё, что показывает страница.
+// Расходы приходят из Telegram-бота; реквизиты Wise/банка — из data/purchases.json.
 export default async function handler(req, res) {
   const totalTetri = Number((await get('total_tetri')) || 0);
   const donorsCount = Number((await get('donors_count')) || 0);
@@ -16,6 +13,7 @@ export default async function handler(req, res) {
     try { return JSON.parse(s); } catch { return null; }
   }).filter(Boolean);
   const raised = Math.floor(totalTetri / 100);
+  const s = await summary();
 
   return json(res, 200, {
     goal: GOAL_GEL,
@@ -24,7 +22,17 @@ export default async function handler(req, res) {
     packsGoal: PACKS_GOAL,
     donorsCount,
     donors,
-    purchases: purchases(),
+    purchases: {
+      updated: s.updated,
+      items: s.items,
+      spent: s.spent,
+      packed: s.packed,
+      delivered: s.delivered,
+      balance: Math.round((raised - s.spent) * 100) / 100,
+      recent: s.recent,
+      wise: config.wise || '',
+      bank: config.bank || '',
+    },
     testMode: FLITT.isTest,
     persistent,
   });

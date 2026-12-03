@@ -1,14 +1,4 @@
 {
-  "updated": "",
-  "items": [
-    { "id": "food",    "bought": 0, "spent": 0, "receipt": "" },
-    { "id": "hygiene", "bought": 0, "spent": 0, "receipt": "" },
-    { "id": "holiday", "bought": 0, "spent": 0, "receipt": "" },
-    { "id": "blanket", "bought": 0, "spent": 0, "receipt": "" }
-  ],
-  "packed": 0,
-  "delivered": 0,
-  "balance": 0,
   "wise": "",
   "bank": ""
 }

@@ -43,6 +43,7 @@
         <label for="dname" class="sr-only" data-i18n="nameLabel"></label>
         <input id="dname" name="name" type="text" maxlength="30" autocomplete="nickname" data-i18n-placeholder="nameLabel">
         <div class="emojis" role="group" data-i18n-aria="emojiLabel"></div>
+        <p id="signpreview" class="preview" hidden></p>
       </div>
     </details>
     <p id="formerr" class="err" role="alert" hidden></p>
@@ -93,6 +94,10 @@
     <span class="muted" id="updated"></span>
   </div>
   <div class="cards" id="cards"></div>
+  <div class="recent" id="recent" hidden>
+    <h3 data-i18n="recentBuys"></h3>
+    <ul id="recentList"></ul>
+  </div>
   <div class="tiles">
     <div class="tile"><span data-i18n="packed"></span><b id="packed">0 / 50</b></div>
     <div class="tile"><span data-i18n="delivered"></span><b id="delivered">0 / 50</b></div>

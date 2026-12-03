@@ -42,6 +42,10 @@
       bought: 'из 50 куплено',
       spent: function (n) { return 'Потрачено ' + n + ' ₾'; },
       receipt: 'чек',
+      recentBuys: 'Последние покупки',
+      preview: function (n, e) { return 'В бегущей строке: ' + n + (e ? ' ' + e : ''); },
+      thanksTitle: 'Мадлоба! Платёж прошёл',
+      other: 'Прочее',
       packed: 'Собрано пакетов', delivered: 'Вручено бабушкам', balance: 'Остаток на счёте',
       otherWays: 'Другие способы',
       qrTitle: 'QR-код',
@@ -91,6 +95,10 @@
       bought: '50-დან ნაყიდია',
       spent: function (n) { return 'დახარჯულია ' + n + ' ₾'; },
       receipt: 'ქვითარი',
+      recentBuys: 'ბოლო შესყიდვები',
+      preview: function (n, e) { return 'მორბენალ ხაზში: ' + n + (e ? ' ' + e : ''); },
+      thanksTitle: 'მადლობა! გადახდა შესრულდა',
+      other: 'სხვა',
       packed: 'აწყობილი პაკეტი', delivered: 'გადაეცა ბებიებს', balance: 'ნაშთი ანგარიშზე',
       otherWays: 'სხვა გზები',
       qrTitle: 'QR-კოდი',
@@ -136,14 +144,18 @@
     document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
     document.querySelectorAll('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === state.lang)); });
     if (state.replyKey) showReply(state.replyKey);
+    updatePreview();
     render();
   }
 
   function showReply(key) {
     state.replyKey = key;
     var el = $('reply');
-    el.textContent = typeof key === 'number' ? t('reply')(key) : t(key);
+    var ok = typeof key === 'number';
+    el.className = ok ? 'reply success' : 'reply';
+    el.innerHTML = ok ? '<span class="big" aria-hidden="true">🎉</span><b>' + esc(t('thanksTitle')) + '</b><span>' + esc(t('reply')(key)) + '</span>' : esc(t(key));
     el.hidden = false;
+    if (ok) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   function buildEmojis() {
@@ -154,9 +166,18 @@
       b.addEventListener('click', function () {
         state.emoji = state.emoji === e ? '' : e;
         box.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.textContent === state.emoji)); });
+        updatePreview();
       });
       box.appendChild(b);
     });
+  }
+
+  function updatePreview() {
+    var el = $('signpreview');
+    var n = $('dname').value.trim();
+    if (!n && !state.emoji) { el.hidden = true; return; }
+    el.textContent = t('preview')(n || t('anon'), state.emoji);
+    el.hidden = false;
   }
 
   function render() {
@@ -179,9 +200,10 @@
     var p = s.purchases || { items: [], packed: 0, delivered: 0, balance: 0, updated: '' };
     var byId = {}; (p.items || []).forEach(function (i) { byId[i.id] = i; });
     $('cards').innerHTML = CATS.map(function (c) {
-      var i = byId[c.id] || { bought: 0, spent: 0, receipt: '' };
+      var i = byId[c.id] || { bought: 0, spent: 0, receipts: [] };
       var w = Math.min(100, (i.bought / PACKS) * 100);
-      var rc = i.receipt ? ' · <a href="' + esc(i.receipt) + '" target="_blank" rel="noopener">' + t('receipt') + '</a>' : '';
+      var rcs = i.receipts || [];
+      var rc = rcs.length ? ' · <a href="/api/receipt?id=' + encodeURIComponent(rcs[0]) + '" target="_blank" rel="noopener">' + t('receipt') + (rcs.length > 1 ? ' (' + rcs.length + ')' : '') + '</a>' : '';
       return '<div class="card"><div class="card-head"><h3>' + t(c.id) + '</h3></div>' +
         '<p class="num">' + i.bought + ' <span>' + t('bought') + '</span></p>' +
         '<div class="mini" style="background:' + c.color + '33"><div style="width:' + w + '%;background:' + c.color + '"></div></div>' +
@@ -191,6 +213,13 @@
     $('delivered').textContent = p.delivered + ' / ' + PACKS;
     $('balance').textContent = fmt(p.balance) + ' ₾';
     $('updated').textContent = t('updated')(p.updated);
+    var rec = p.recent || [];
+    $('recent').hidden = !rec.length;
+    $('recentList').innerHTML = rec.map(function (e) {
+      var d = new Date(e.ts).toLocaleDateString(state.lang === 'ka' ? 'ka-GE' : 'ru-RU', { day: 'numeric', month: 'short' });
+      return '<li><span class="muted">' + esc(d) + '</span><span>' + esc(t(e.category) || e.category) + (e.qty ? ' · ' + e.qty + ' шт' : '') + (e.note ? ' · ' + esc(e.note) : '') + '</span><b>' + fmt(e.amount) + ' ₾</b>' +
+        (e.receipt ? '<a href="/api/receipt?id=' + encodeURIComponent(e.id) + '" target="_blank" rel="noopener">' + t('receipt') + '</a>' : '<span></span>') + '</li>';
+    }).join('');
     $('wise').textContent = p.wise || t('soon');
     $('bank').textContent = p.bank || '';
   }
@@ -255,6 +284,7 @@
     });
   });
   $('donate').addEventListener('submit', onSubmit);
+  $('dname').addEventListener('input', updatePreview);
   $('amount').addEventListener('input', function (e) { e.target.value = e.target.value.replace(/[^0-9]/g, '').slice(0, 5); });
 
   buildEmojis();

@@ -33,7 +33,7 @@ export default async function handler(req, res) {
       merchantData: JSON.stringify({ name, emoji, lang }),
       lang,
     });
-    log('donate.checkout_created', { orderId, amount, lang, persistent, base });
+    log('donate.checkout_created', { orderId, amount, lang, hasName: Boolean(name), emoji, persistent, base });
     return json(res, 200, { checkoutUrl, orderId });
   } catch (e) {
     log('donate.checkout_error', { orderId, amount, message: e.message, flitt: e.details });
