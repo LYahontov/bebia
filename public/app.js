@@ -221,9 +221,13 @@
 
   // After returning from Flitt: wait for the bank's confirmation, then thank.
   function checkReturn() {
-    var id = new URLSearchParams(location.search).get('order');
+    var q = new URLSearchParams(location.search);
+    var id = q.get('order');
     if (!id) return;
     history.replaceState(null, '', '/');
+    var s = q.get('s'), a = Number(q.get('a'));
+    if (s === 'approved' && a) { showReply(a); loadStats(); return; }
+    if (s === 'declined' || s === 'expired' || s === 'reversed') { showReply('declined'); return; }
     showReply('checking');
     var tries = 0;
     (function poll() {
