@@ -26,6 +26,7 @@
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Появляются сами после подключения Upstash Redis в Vercel → Storage |
 | `TELEGRAM_BOT_TOKEN` | Токен бота от @BotFather |
 | `TELEGRAM_ALLOWED` | Кто может вносить расходы: `123456:Павел,789012:Светлана`. Незнакомцу бот отвечает его ID |
+| `OPENAI_API_KEY` | Необязательно: голосовые и запись своими словами (как в боте Ливий). Можно взять тот же ключ |
 | `GOAL_GEL`, `PACK_PRICE_GEL`, `PACKS_GOAL` | Необязательно: 5000 / 100 / 50 по умолчанию |
 
 ## Деплой
