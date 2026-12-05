@@ -16,6 +16,8 @@
 <body>
 <div id="testbar" class="testbar" hidden data-i18n="testMode"></div>
 
+<div class="hero-bg">
+<picture class="hero-photo" aria-hidden="true"><source media="(max-width: 700px)" srcset="/img/hero-m.jpg"><img src="/img/hero.jpg" alt=""></picture>
 <header class="wrap top">
   <div class="lang" role="group" aria-label="Язык / ენა">
     <button type="button" data-lang="ru" aria-pressed="true">RU</button>
@@ -23,7 +25,6 @@
   </div>
 </header>
 
-<main>
 <section class="wrap hero">
   <h1 class="wordmark">ბებია</h1>
   <p class="latin">BEBIA</p>
@@ -59,25 +60,10 @@
     <p class="stats" id="stats"></p>
   </div>
 
-  <svg class="skyline" role="img" data-i18n-aria="skyline" viewBox="0 0 960 150" preserveAspectRatio="xMidYMax meet" fill="none" stroke="#A9B8C7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M0 120 C 120 112, 200 70, 300 62 C 360 58, 400 74, 440 90"/>
-    <path d="M210 78 v-22 h10 v6 h8 v-6 h10 v6 h8 v-6 h10 v28"/>
-    <path d="M270 64 v-16 h8 v5 h6 v-5 h8 v16"/>
-    <path d="M470 140 v-70 l20 -14 l20 14 v70"/>
-    <path d="M480 98 h20 M480 112 h20 M490 98 v14"/>
-    <path d="M530 140 v-52 h70 v52"/>
-    <path d="M524 88 h82 M536 102 h58 v14 h-58 z M546 102 v14 M556 102 v14 M566 102 v14 M576 102 v14 M586 102 v14"/>
-    <path d="M560 88 v-10 l5 -6 l5 6 v10"/>
-    <path d="M600 140 v-64 h56 v64"/>
-    <path d="M594 76 h68 M606 92 h44 v18 h-44 z M617 92 v18 M628 92 v18 M639 92 v18"/>
-    <path d="M656 140 v-44 h64 v44"/>
-    <path d="M650 96 h76 M664 110 h48 v12 h-48 z M676 110 v12 M688 110 v12 M700 110 v12"/>
-    <path d="M730 140 v-40 l14 -24 l14 24 v40"/>
-    <path d="M744 76 v-10"/>
-    <path d="M370 140 h590"/>
-  </svg>
 </section>
+</div>
 
+<main>
 <div class="ticker-wrap" data-i18n-aria="recent">
   <div class="ticker" id="ticker"></div>
 </div>

@@ -87,3 +87,42 @@ h3{margin:0;font-size:18px;font-weight:600}
 .recent li:first-child{border-top:0}
 .recent li a{font-size:14px;text-align:right}
 @media (max-width:520px){.recent li{grid-template-columns:52px 1fr auto;}.recent li a{grid-column:2}}
+
+/* ===== Вариант 3: фото на первом экране + тёмная вторая часть ===== */
+body{background:#16120F;color:#F1EAE2}
+a{color:#B9C4FF}a:hover{color:#DDE2FF}
+.testbar{position:relative;z-index:3}
+.hero-bg{position:relative;overflow:hidden;background:#1A1410;color:#fff;min-height:100vh;padding-bottom:64px}
+.hero-photo,.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.hero-bg::after{content:'';position:absolute;inset:0;background:rgba(12,10,8,.38)}
+.hero-bg>header,.hero-bg>section{position:relative;z-index:1}
+.lang{background:rgba(255,255,255,.16)}
+.lang button{color:#fff}
+.lang button[aria-pressed="true"]{background:#fff;color:#14212D}
+.hero{padding-top:12vh}
+.wordmark{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.latin{color:#A9B6FF}
+.title{color:#fff}
+.tagline{color:rgba(255,255,255,.88)}
+.amount{border-color:transparent;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.sign summary{color:rgba(255,255,255,.85)}
+.sign-body input{color:#14212D}
+.err{color:#FFB4A8}
+.reply{color:#14212D}
+.preview{color:#14212D}
+.raised b{color:#fff}.raised span,.live,.stats{color:rgba(255,255,255,.88)}
+.bar{background:rgba(255,255,255,.25)}
+.ticker-wrap{background:#0D0A08;color:#E9E1D8;border-top:1px solid #2E2620;border-bottom:1px solid #2E2620}
+.ticker .sep{color:#8A7A6C}
+.eyebrow,.muted{color:#A8998B}
+.author-text{color:#E9E1D8}
+.sign-off{color:#B9C4FF}
+h2{color:#F1EAE2}
+.card,.recent,.way{background:#221C17;border-color:#3A3029}
+.card .num span{color:#A8998B}
+.recent li{border-top-color:#3A3029}
+.tile{background:#2A221C}.tile span{color:#D8CEC3}
+.qr{background:#fff;padding:10px;border-radius:12px;width:188px;height:188px}
+.foot{border-top-color:#3A3029;color:#A8998B}
+.foot-mark{color:#F1EAE2}
+@media (max-width:700px){.hero{padding-top:8vh}.hero-bg{min-height:0}}
